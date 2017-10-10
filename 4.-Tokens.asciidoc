@@ -1,4 +1,5 @@
-@SKIP : {
+----
+SKIP : {
    "/*" : comentario
 }
 
@@ -68,4 +69,4 @@ TOKEN : /* TOKENS ADICIONAIS */
 | < OTHERWISE : " OUTROCASO" >
 | < VAR : "(["a"-"z"])+((["0"-"9"])|(["a"-"z"]))*" >
 }
-@
+----
