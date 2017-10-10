@@ -1,75 +1,70 @@
-<ADD> - "+"
+SKIP : {
+   "/*" : comentario
+}
 
-<SUB> - "-"
+<comentario> SKIP: {
+   "*/" : DEFAULT | <~[]>
+}
 
-<MULT> - "*"
+TOKEN : /* OPERADORES */
+{
+  < ADD : "+" >
+| < SUB : "-" >
+| < MULT : "*" >
+| < DIV : "/" >
+| < POT : "**" >
+| < MOD : "%" >
+| < ATRIB : "=" >
+| < CONCAT : "++" >
+}
 
-<DIV> - "/"
+TOKEN : /* OPERADORES LOGICOS */
+{
+  < MAIOR : ">" >
+| < MENOR : "<" >
+| < MAIOR-I : ">=" >
+| < MENOR-I : "<=" >
+| < IGUAL : "==" >
+| < AND : "E" >
+| < OR : "O" >
+| < NOT : "N" >
+| < ANDS : "EE" >
+}
 
-<POT> - "**"
+TOKEN : /* IDENTIFICADORES */
+{
+  < IF : "SE" >
+| < ELSE : "SENAO" >
+| < FOR : "LACO" >
+| < VIRG : "," >
+| < PT-VIRG : ";" >
+| < AP : "(" >
+| < FP : ")" >
+| < ACH : "{" >
+| < FCH : "}" >
+| < IN : "PRINTA" >
+| < OUT : "PEGA" >
+| < TEST : "TESTE" >
+| < COMENT : "//"(~["\n"])*"\n" >
+| < VAR : "(["a"-"z"])+(([ "0"-"9" ])|(["a"-"z"]))*" >
+}
 
-<MOD> - "%"
+TOKEN : /* IDENTIFICADORES DAS VARIAVEIS */
+{
+  < TYPENUM : "FLUT" >
+| < TYPESTR : "BOOL" >
+| < TYPEBOOL : "STRING" >
+}
 
-<AP> - "("
+TOKEN : /* POSSIVEIS VALORES PARA AS VARIAVEIS */
+{
+  < NUMERO : ([ "0"-"9" ])*(".")?([ "0"-"9" ])+ >
+| < STRING : "\""(~["\""])*"\"" >
+| < BOOL : "true" | "false" >
+}
 
-<FP> - ")"
-
-<AND> - "E"
-
-<OR> - "O"
-
-<NOT> - "N"
-
-<ANDS> - "EE"
-
-<CONCAT> - "++"
-
-<ACH> - "{"
-
-<FCH> - "}"
-
-<MAIOR> - ">"
-
-<MENOR> - "<"
-
-<IGUAL> - "=="
-
-<MAIOR_I> - ">="
-
-<MENOR_I> - "<="
-
-<COMENT> - "//"(~["\n"])*"\n"
-
-<IF> - "se"
-
-<ELSE> - "senão"
-
-<TEST> - "teste"
-
-<BREAK> - "sair"
-
-<OTHERWISE> - "outro caso"
-
-<FOR> - "laco"
-
-<VIRG> - ","
-
-<PT_VIR> - ";"
-
-<NUMERO> - ["0" - "9"]*(".")?["0" - "9"]+
-
-<STRING> - "\""(~["\n"])*"\""
-
-<VAR> - ["a" - "z"]+
-
-<ATRIB> - "="
-
-<TYPE_NUM> - "flut"
-
-<TYPE_STR> - "string"
-
-<TYPE_BOOL> - "bool"
-
-<IN> - "pega"
-
-<OUT> - "printa"
+TOKEN : /* TOKENS ADICIONAIS */
+{
+  < BREAK : "SAIDA" >
+| < OTHERWISE : " OUTROCASO" >
+}
