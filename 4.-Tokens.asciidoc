@@ -46,7 +46,6 @@ TOKEN : /* IDENTIFICADORES */
 | < OUT : "PEGA" >
 | < TEST : "TESTE" >
 | < COMENT : "//"(~["\n"])*"\n" >
-| < VAR : "(["a"-"z"])+((["0"-"9"])|(["a"-"z"]))*" >
 }
 
 TOKEN : /* IDENTIFICADORES DAS VARIAVEIS */
@@ -67,4 +66,5 @@ TOKEN : /* TOKENS ADICIONAIS */
 {
   < BREAK : "SAIDA" >
 | < OTHERWISE : " OUTROCASO" >
+| < VAR : "(["a"-"z"])+((["0"-"9"])|(["a"-"z"]))*" >
 }
