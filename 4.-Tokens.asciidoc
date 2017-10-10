@@ -46,7 +46,7 @@ TOKEN : /* IDENTIFICADORES */
 | < OUT : "PEGA" >
 | < TEST : "TESTE" >
 | < COMENT : "//"(~["\n"])*"\n" >
-| < VAR : "(["a"-"z"])+(([ "0"-"9" ])|(["a"-"z"]))*" >
+| < VAR : "(["a"-"z"])+((["0"-"9"])|(["a"-"z"]))*" >
 }
 
 TOKEN : /* IDENTIFICADORES DAS VARIAVEIS */
