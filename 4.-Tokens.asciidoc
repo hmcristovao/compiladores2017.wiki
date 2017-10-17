@@ -15,7 +15,6 @@ TOKEN : /* OPERADORES ARITMÉTICOS */
 | < DIV : "/" >
 | < POT : "**" >
 | < MOD : "%" >
-| < CONCAT : "++" >
 }
 
 TOKEN : /* OPERADOR DE STRING */
@@ -30,6 +29,7 @@ TOKEN : /* OPERADORES LOGICOS E RELACIONAIS */
 | < MAIOR_I : ">=" >
 | < MENOR_I : "<=" >
 | < IGUAL : "==" >
+| < DIFERENTE : "!=" >
 | < AND : "E" >
 | < OR : "O" >
 | < NOT : "N" >
@@ -55,6 +55,7 @@ TOKEN : /* DIVERSOS */
 | < OTHERWISE : "OUTRO CASO" >
 | < ATRIB : "=" >
 | < FORMULTIPLE : "LACOMULTIPLO" >
+| < FORMATRIX : "LACOMATRIX" >
 | < TO : "A" >
 | < STEP : "PASSO" >
 }
